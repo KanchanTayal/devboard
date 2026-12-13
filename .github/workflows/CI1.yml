@@ -1,22 +1,25 @@
-name: CI
+
+name: Python CI
+
 on:
   push:
-      branches: [advanced]
+    branches: [advanced]
+
 jobs:
-  frontend:
+  backend:
+    runs-on: ubuntu-latest
+
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v7
-      - name: Setup NodeJs
-        uses: actions/setup-node@v6
-        with:
-          node-version: 20
-          cache: npm
-          cache-dependency-path: frontened/package-lock.json
+        uses: actions/checkout@v4
 
-      - name: install npm package
-        run: npm ci
-      - name: Run Linter
-        run:  npm run Lint
-      - name: Run Tests
-        run: npm run test
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check Python Version
+        run: python --version
+
+      - name: Run Python File
+        run: python app.py
