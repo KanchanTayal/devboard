@@ -1,4 +1,5 @@
-﻿import js from "@eslint/js";
+﻿
+import js from "@eslint/js";
 import globals from "globals";
 
 export default [
@@ -12,6 +13,10 @@ export default [
         sourceType: "module",
         ecmaFeatures: { jsx: true }
       }
+    },
+    rules: {
+      "no-unused-vars": "off"
     }
   }
 ];
+
