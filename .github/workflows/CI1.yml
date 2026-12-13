@@ -1,4 +1,4 @@
-﻿name: Full Stack CI
+name: Full Stack CI
 
 on:
   push:
@@ -65,3 +65,10 @@ jobs:
 
       - name: Build Docker Containers
         run: docker compose build
+
+  deploy:
+    name: Deploy Application
+    needs: [frontend, backend, docker]
+    if: github.event_name == 'push'
+    uses: ./.github/workflows/cd.yml
+
