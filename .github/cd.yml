@@ -1,14 +1,9 @@
 name: Cd
 on:
-  workflow_run: 
-    workflows: [CI1]
-    types: [completed]
-    braches:
-        - advanced
-  workflow_dispatch:
+  workflow_call:
 jobs:
     deploy:
-        if github.event.workflow_run.conculsion == 'success'
+        
         runs-on: self-hosted
         steps:
           - name: Code Checkout
@@ -24,3 +19,7 @@ jobs:
             run: |
               docker compose pull
               docker compose up -d
+    deploy:
+        needs: [frontend,backened]
+        uses: ./.github/workflows/cd.yml
+        secrets: inherit
