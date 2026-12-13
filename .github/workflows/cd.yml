@@ -4,9 +4,6 @@ name: CD Pipeline
 on:
   workflow_dispatch:
   workflow_call:
-  push:
-    branches:
-      - advanced
 
 jobs:
   deploy:
@@ -27,3 +24,4 @@ jobs:
         run: |
           docker compose pull
           docker compose up -d
+
