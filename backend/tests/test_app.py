@@ -11,4 +11,7 @@ def test_health():
     response = client.get("/api/health")
 
     assert response.status_code == 200
-    assert response.json == {"status": "healthy"}
+    assert response.json == {
+        "status": "success",
+        "message": "Backend connected successfully!"
+    }
