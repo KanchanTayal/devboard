@@ -1,1 +1,25 @@
-name: 
+name: Cd
+on:
+  workflow_run: 
+    workflows: [CI1]
+    types: [completed]
+    braches:
+        - advanced
+jobs:
+    deploy:
+        if github.event.workflow_run.conculsion == 'success'
+        runs-on: self-hosted
+        steps:
+          - name: Code Checkout
+            uses: actions/checkout@v7
+          - name: copy example env to main env
+            uses: cp .emv.example .env
+          - name: Docker Setup[Login]
+            uses: docker/login-action@v3
+            with:
+              username: ${{ vars.DOCKERHUB_USERNAME }}
+              password: ${{ secrets.DOCKERHUB_TOKEN }}
+          - name: deploy the conatiners with docker compose
+            run: |
+              docker compose pull
+              docker compose up -d
