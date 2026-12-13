@@ -1,9 +1,17 @@
 ﻿
 import { createRoot } from 'react-dom/client';
-import App from './App.jsx';
 import './style.css';
 
-const root = createRoot(document.getElementById('root'));
-root.render(<App />);
+function App() {
+  return (
+    <div>
+      <h1>Welcome to DevBoard</h1>
+      <p>Frontend is running successfully!</p>
+    </div>
+  );
+}
+
+createRoot(document.getElementById('root')).render(<App />);
+
 
 
