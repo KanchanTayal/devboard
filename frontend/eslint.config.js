@@ -3,7 +3,13 @@ import js from "@eslint/js";
 import globals from "globals";
 
 export default [
-  js.configs.recommended,
+  {
+    ...js.configs.recommended,
+    rules: {
+      ...js.configs.recommended.rules,
+      "no-unused-vars": "off"
+    }
+  },
   {
     files: ["src/**/*.js", "src/**/*.jsx"],
     languageOptions: {
@@ -13,10 +19,6 @@ export default [
         sourceType: "module",
         ecmaFeatures: { jsx: true }
       }
-    },
-    rules: {
-      "no-unused-vars": "off"
     }
   }
 ];
-
